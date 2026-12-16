@@ -53,6 +53,19 @@ npm test
 
 ---
 
+
+## Average cost is a different number
+
+Same lots, oldest first: 2 at unit cost 10, then 1 at unit cost 12. Sale price 15.
+
+| Sale | FIFO | Average, unreduced |
+| --- | --- | --- |
+| 1 unit | `5` | `13/3` |
+| 2 units | `10` | `26/3` |
+| 2 units, and that was the only lot, cost 10 | `10` | `20/2` |
+
+`20/2` is the same gain as `10`. The denominator stays the quantity you held, so the fraction is not reduced to `10/1`. `13/3` is not `5`. Labeling the average as FIFO is the mistake. [AVERAGE-IS-NOT-FIFO.md](AVERAGE-IS-NOT-FIFO.md). `src/average.ts` does not replace `runFifo`, and it is still not tax advice.
+
 ## Masterclass
 
 Hyperion history, jurisdiction rules, and report formats are outside this pure matcher. Self-transfers and unknown-basis mints are skipped unless policy says otherwise.

@@ -160,6 +160,11 @@ FIFO itself is chain-agnostic. What changes on another Antelope chain is the **m
 - Side-by-side FIFO vs average-cost, clearly labeled
 - Screenshot in the README after a recorded browser pass
 
+
+## FIFO beside average cost
+
+On lots of 2 at 10 and then 1 at 12, a sale of 1 at 15 realizes `5` under FIFO and `13/3` under average cost. A sale of 2 realizes `10` and `26/3`. One lot makes them the same gain: FIFO `10`, average `20/2`. The denominator is the quantity held, not a rounded decimal. See [AVERAGE-IS-NOT-FIFO.md](AVERAGE-IS-NOT-FIFO.md). This is still not tax advice.
+
 ## License
 
 MIT. Built for the WAX and Antelope educational catalog.
